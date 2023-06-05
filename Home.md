@@ -35,6 +35,27 @@ Int32Array[1, null, 2, 4, 8] 的buffer结构：
 
 > Arrow Format 是一种内存布局和数据交换格式标准，它旨在解决日益增长的数据处理要求与跨多个平台和编程语言传输数据的需要。Arrow 格式允许多个系统之间共享内存中的数据，而不需要进行复制或转码操作，从而提高了计算效率和降低了存储成本。通过列式内存布局和Zero-Copy等技术，改善了庞大数据集的编码、解码和传输等操作，使不同编程语言和计算平台开发者能够更加轻松地互相交换数据。
 
+# Arrow Java API
+* org.apache.arrow.vector.*：这是一系列向量类，支持存储和操作不同类型的数据，例如整数、浮点数、二进制数据和时间戳等。
+* org.apache.arrow.vector.ipc.ArrowStreamWriter 和 org.apache.arrow.vector.ipc.ArrowStreamReader：这两个类分别提供了将 Arrow 数据写入流和从流读取 Arrow 数据的能力。
+* org.apache.arrow.memory.BufferAllocator：这是一个内存分配器接口，允许开发者按需分配和释放内存区域。
+* org.apache.arrow.memory.RootAllocator：这是一个内存分配器实现，它提供了自动管理和回收内存的功能。
+* org.apache.arrow.dataset.Dataset：这是一个数据集类，支持按列读取和过滤 Arrow 数据。
+* org.apache.arrow.vector.types.Types：这是一个包含 Arrow 所有数据类型和标记的枚举类。
+* 除此之外，Arrow Java API 还提供了一些辅助类和工具，帮助开发者进行数据转换、压缩、加密和解密。
+* org.apache.arrow.util.ByteFunctionHelpers：这是一个实用程序类，包含许多针对字节和位运算的工具方法。
+* org.apache.arrow.compression.*：这是一系列压缩器和解压器类，提供了多种数据压缩算法，例如 LZ4、Zstandard 和 Snappy 等。
+* org.apache.arrow.crypto.*：这是一系列加密和解密器类，提供了多种数据加密算法，例如 AES 和 ChaCha20 等。
+* org.apache.arrow.schema: 该包提供了用于表示数据架构的类和接口。Schema 表示具有一组列（即域）的数据结构；Field 引用单个列；而 FieldType 描述了一个列或向量的数据类型及其元数据。
+* [org.apache.arrow.io](http://org.apache.arrow.io/): 该包中包含各种输入输出流类，例如 ArrowFileWriter 和 ArrowFileReader 可以用于将 Arrow 数据写入磁盘文件、从磁盘读取 Arrow 数据。这些类可以被用于在本地设备和远程服务器之间迅速传输数据，同时以压缩格式保存数据。
+* org.apache.arrow.util: 该包含了一些实用的方法和类，例如 BitVectorHelper 和 ByteFunctionHelpers 可以高效地执行位向量的相关操作；Hex.encodeHexString 方法则可以将字节数组转换成十六进制字符串。
 
-
+#  Arrow C++ API
+* arrow::Array：这个类用于表示一个数组或者列表数据结构，并可以支持大量的不同的数据类型，例如整数、浮点数、布尔值、日期时间、字节串等等。
+* arrow::RecordBatch: 它表示相同模式的多行矩阵数据集合，也就是列数据的有序集合，可以使用序号或名称来获取指定列数据。
+* arrow::Schema: 该类包含 RecordBatch 中所有 Column 的元数据信息，通过获取这些信息可以读写每一列的数据。
+* arrow::Buffer: 表示连续的内存块，通常在数组、记录批次和其他数据格式中使用。
+* arrow::MemoryPool: 内存分配器接口，用于在 Arrow 中控制内存分配。
+* arrow::Result<T>: 该类封装了函数执行结果的状态值和返回值，用于错误处理和异常处理。返回类型T可以是整数、字符串或任何其他数据类型。
+* arrow::io::OutputStream 和 arrow::io::InputStream 类：它们分别用于输出流和输入流来进行数据的处理和读写操作。
 
