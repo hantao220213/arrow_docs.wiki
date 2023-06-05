@@ -50,6 +50,8 @@ Int32Array[1, null, 2, 4, 8] 的buffer结构：
 * [org.apache.arrow.io](http://org.apache.arrow.io/): 该包中包含各种输入输出流类，例如 ArrowFileWriter 和 ArrowFileReader 可以用于将 Arrow 数据写入磁盘文件、从磁盘读取 Arrow 数据。这些类可以被用于在本地设备和远程服务器之间迅速传输数据，同时以压缩格式保存数据。
 * org.apache.arrow.util: 该包含了一些实用的方法和类，例如 BitVectorHelper 和 ByteFunctionHelpers 可以高效地执行位向量的相关操作；Hex.encodeHexString 方法则可以将字节数组转换成十六进制字符串。
 
+## 由于 Arrow 数据存储格式是跨平台的，因此需要使用本地字节序和网络字节序之间的转换来正确处理二进制数据。Arrow 提供了一组用于执行此类转换的工具，例如 ByteFunctionHelpers 类提供了一些方便的方法，如 fromNetworkByteOrder(), toNetworkByteOrder() 等，以帮助您编写跨平台代码。
+
 #  Arrow C++ API
 * arrow::Array：这个类用于表示一个数组或者列表数据结构，并可以支持大量的不同的数据类型，例如整数、浮点数、布尔值、日期时间、字节串等等。
 * arrow::RecordBatch: 它表示相同模式的多行矩阵数据集合，也就是列数据的有序集合，可以使用序号或名称来获取指定列数据。
